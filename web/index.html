@@ -22,8 +22,12 @@
       <div id="app">{{ message }}
 
         <ul>
+          <!-- loop over posts in the feed -->
           <li v-for="post in feed.content" :key="post.id">
-            {{ post.ref }}
+            <!-- display author and title -->
+            {{ feed.related[post.ref].content.author }}: {{ feed.related[post.ref].content.title }}<br/>
+            <!-- show the image -->
+            <img :src="feed.related[post.ref].content.image_ref"/>
           </li>
         </ul>
 
