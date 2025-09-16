@@ -1,18 +1,16 @@
-let count = 0;
-const counterDisplay = document.getElementById('count');
-const decrementButton = document.getElementById('decrement');
-const incrementButton = document.getElementById('increment');
+const { createApp, ref } = Vue
+console.log(axios);
 
-function updateDisplay() {
-	counterDisplay.textContent = count;
-}
+createApp({
+  setup() {
+	const message = ref('Hello vue!')
+	const posts = ref([
+		{ "id": 1, "ref": "/foo/bar" },
+		{ "id": 2, "ref": "/baz/bing" }
+	])
 
-decrementButton.addEventListener('click', () => {
-	count--;
-	updateDisplay();
-});
-
-incrementButton.addEventListener('click', () => {
-	count++;
-	updateDisplay();
-});
+	return {
+	  message, posts
+	}
+  }
+}).mount('#app')
