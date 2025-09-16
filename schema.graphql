@@ -1,7 +1,18 @@
 ## Here we can define any tables in our database. This example shows how we define a type as a table using
 ## the type name as the table name and specifying it is an "export" available in the REST and other external protocols.
-type TableName @table @export {
-    id: ID @primaryKey # Here we define primary key (must be one)
-    name: String # we can define any other attributes here
-    tag: String @indexed # we can specify any attributes that should be indexed
+type Post @table @export {
+	id: ID @primaryKey
+	title: String
+	content: String
+	author: String,
+	date: String,
+	image_ref: String
 }
+
+
+##
+## 				"title": "My first plant",
+##				"author": "Alice",
+##				"content": "Just got a lovely succulent today! Excited to see it grow.",
+##				"date": "2025-09-17",
+##				"image_ref": "https://arboretum.harvard.edu/?keyword=730-90*B&amp;search_type=indiv_img&amp;image_key=8ae53d09b27254047f4b5ca861b452ed&amp;image_seq=1&amp;from=sample"
